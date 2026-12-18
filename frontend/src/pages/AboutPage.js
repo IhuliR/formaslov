@@ -20,7 +20,7 @@ function AboutPage() {
         <aside className="highlight-box">
           <span className="highlight-label">Статус проекта</span>
           <strong>
-            Завершённый MVP в архивном публичном режиме
+            Завершённый MVP в публичном демонстрационном режиме
           </strong>
           <p>
             Публичная версия показывает интерфейс и архитектуру проекта, но не

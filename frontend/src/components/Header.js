@@ -85,7 +85,7 @@ function Header() {
           )}
         </nav>
       ) : ARCHIVE_MODE ? (
-        <span className="archive-badge">Архив</span>
+        <span className="archive-badge">Демо</span>
       ) : null}
     </header>
   );
