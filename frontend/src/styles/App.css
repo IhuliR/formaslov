@@ -145,6 +145,31 @@ textarea:focus {
   width: 100%;
 }
 
+.archive-banner {
+  padding: 12px 24px;
+  border-bottom: 1px solid #bfd2ea;
+  background: #eaf3ff;
+  color: #233f66;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.archive-banner a {
+  color: #174ea6;
+  font-weight: 700;
+}
+
+.archive-badge {
+  border: 1px solid #bfd2ea;
+  border-radius: 999px;
+  background: #eaf3ff;
+  color: #233f66;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 10px;
+  text-transform: uppercase;
+}
+
 .page {
   width: 100%;
 }
