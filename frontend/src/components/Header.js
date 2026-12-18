@@ -1,5 +1,6 @@
 import { Link, NavLink } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
+import { ARCHIVE_MODE } from '../config';
 
 function Header() {
   const { isAuthenticated, isLoading, logout, user } = useAuth();
@@ -11,7 +12,7 @@ function Header() {
           Formaslov
         </Link>
         <nav className="app-nav" aria-label="Основная навигация">
-          {isAuthenticated ? (
+          {isAuthenticated && !ARCHIVE_MODE ? (
             <>
               <NavLink
                 to="/documents"
@@ -43,7 +44,7 @@ function Header() {
           >
             Технологии
           </NavLink>
-          {!isAuthenticated ? (
+          {!isAuthenticated || ARCHIVE_MODE ? (
             <NavLink
               to="/demo"
               className={({ isActive }) =>
@@ -55,7 +56,7 @@ function Header() {
           ) : null}
         </nav>
       </div>
-      {!isLoading ? (
+      {!isLoading && !ARCHIVE_MODE ? (
         <nav className="header-actions" aria-label="Пользователь">
           {isAuthenticated ? (
             <>
@@ -83,6 +84,8 @@ function Header() {
             </>
           )}
         </nav>
+      ) : ARCHIVE_MODE ? (
+        <span className="archive-badge">Архив</span>
       ) : null}
     </header>
   );

@@ -15,6 +15,7 @@ import {
   setUnauthorizedHandler,
   verifyAccessToken,
 } from '../api/api';
+import { ARCHIVE_MODE } from '../config';
 import {
   clearTokens,
   getAccessToken,
@@ -27,7 +28,9 @@ const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
   const navigate = useNavigate();
-  const [status, setStatus] = useState('loading');
+  const [status, setStatus] = useState(
+    ARCHIVE_MODE ? 'unauthenticated' : 'loading'
+  );
   const [user, setUser] = useState(null);
 
   const logout = useCallback(() => {
@@ -38,6 +41,11 @@ export function AuthProvider({ children }) {
   }, [navigate]);
 
   useEffect(() => {
+    if (ARCHIVE_MODE) {
+      clearTokens();
+      return undefined;
+    }
+
     setUnauthorizedHandler(() => {
       clearTokens();
       setUser(null);
@@ -49,6 +57,10 @@ export function AuthProvider({ children }) {
   }, [navigate]);
 
   useEffect(() => {
+    if (ARCHIVE_MODE) {
+      return undefined;
+    }
+
     let cancelled = false;
 
     const initializeAuth = async () => {

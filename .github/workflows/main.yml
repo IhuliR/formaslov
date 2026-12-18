@@ -135,6 +135,7 @@ jobs:
           push: true
           build-args: |
             REACT_APP_API_URL=/api/v1/
+            REACT_APP_ARCHIVE_MODE=true
           tags: |
             ${{ secrets.DOCKER_USERNAME }}/formaslov_frontend:${{ github.sha }}
             ${{ secrets.DOCKER_USERNAME }}/formaslov_frontend:latest

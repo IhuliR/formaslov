@@ -9,6 +9,7 @@ import { AuthProvider } from './auth/AuthContext';
 import Layout from './components/Layout';
 import PrivateRoute from './components/PrivateRoute';
 import PublicOnlyRoute from './components/PublicOnlyRoute';
+import { ARCHIVE_MODE } from './config';
 import AccountPage from './pages/AccountPage';
 import AboutPage from './pages/AboutPage';
 import DemoPage from './pages/DemoPage';
@@ -38,16 +39,20 @@ function AppRoutes() {
           <Route path="/about" element={<AboutPage />} />
           <Route path="/technologies" element={<TechnologiesPage />} />
           <Route path="/demo" element={<DemoPage />} />
-          <Route element={<PublicOnlyRoute />}>
-            <Route path="/login" element={<LoginPage />} />
-            <Route path="/register" element={<RegisterPage />} />
-          </Route>
-          <Route element={<PrivateRoute />}>
-            <Route path="/documents" element={<DocumentsPage />} />
-            <Route path="/documents/:id" element={<DocumentPage />} />
-            <Route path="/labels" element={<LabelsPage />} />
-            <Route path="/account" element={<AccountPage />} />
-          </Route>
+          {!ARCHIVE_MODE ? (
+            <>
+              <Route element={<PublicOnlyRoute />}>
+                <Route path="/login" element={<LoginPage />} />
+                <Route path="/register" element={<RegisterPage />} />
+              </Route>
+              <Route element={<PrivateRoute />}>
+                <Route path="/documents" element={<DocumentsPage />} />
+                <Route path="/documents/:id" element={<DocumentPage />} />
+                <Route path="/labels" element={<LabelsPage />} />
+                <Route path="/account" element={<AccountPage />} />
+              </Route>
+            </>
+          ) : null}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Route>

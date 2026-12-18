@@ -51,6 +51,7 @@ services:
       - .env
     environment:
       DEBUG: "False"
+      ARCHIVE_MODE: "true"
       DB_HOST: db
       DB_PORT: 5432
       REDIS_URL: ${REDIS_URL:?Set REDIS_URL in .env}

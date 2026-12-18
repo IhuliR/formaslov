@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 import LabelPill from '../components/LabelPill';
+import { ARCHIVE_MODE } from '../config';
 import {
   demoAnnotations,
   demoDocument,
@@ -86,7 +87,11 @@ function DemoPage() {
       <main className="container demo-page">
         <section className="demo-notice" aria-label="Ограничения демо-режима">
           <strong>Демо-режим только для просмотра.</strong>
-          {isLoading ? (
+          {ARCHIVE_MODE ? (
+            <span>
+              Это статический пример: он не отправляет данные на сервер.
+            </span>
+          ) : isLoading ? (
             <span>Проверяем авторизацию...</span>
           ) : isAuthenticated ? (
             <>
@@ -154,30 +159,32 @@ function DemoPage() {
         </section>
 
         <section className="demo-grid">
-          <article className="card demo-description">
-            <p className="eyebrow">Полный режим</p>
-            <h2>Работа со своими текстами</h2>
-            <p>
-              После входа можно загружать UTF-8 `.txt`, создавать собственные
-              метки, выделять фрагменты и экспортировать результат.
-            </p>
-            <div className="landing-actions">
-              {isAuthenticated ? (
-                <Link to="/documents" className="btn button-link">
-                  К моим документам
-                </Link>
-              ) : (
-                <>
-                  <Link to="/register" className="btn button-link">
-                    Зарегистрироваться
+          {!ARCHIVE_MODE ? (
+            <article className="card demo-description">
+              <p className="eyebrow">Полный режим</p>
+              <h2>Работа со своими текстами</h2>
+              <p>
+                После входа можно загружать UTF-8 `.txt`, создавать собственные
+                метки, выделять фрагменты и экспортировать результат.
+              </p>
+              <div className="landing-actions">
+                {isAuthenticated ? (
+                  <Link to="/documents" className="btn button-link">
+                    К моим документам
                   </Link>
-                  <Link to="/login" className="btn ghost button-link">
-                    Войти
-                  </Link>
-                </>
-              )}
-            </div>
-          </article>
+                ) : (
+                  <>
+                    <Link to="/register" className="btn button-link">
+                      Зарегистрироваться
+                    </Link>
+                    <Link to="/login" className="btn ghost button-link">
+                      Войти
+                    </Link>
+                  </>
+                )}
+              </div>
+            </article>
+          ) : null}
 
           <article className="card demo-export">
             <div className="demo-export-heading">
@@ -185,9 +192,15 @@ function DemoPage() {
                 <p className="eyebrow">Экспорт JSON</p>
                 <h2>Структура результата</h2>
               </div>
-              <button type="button" className="btn ghost" onClick={handleExport}>
-                Скачать пример JSON
-              </button>
+              {!ARCHIVE_MODE ? (
+                <button
+                  type="button"
+                  className="btn ghost"
+                  onClick={handleExport}
+                >
+                  Скачать пример JSON
+                </button>
+              ) : null}
             </div>
             <pre>
               <code>{JSON.stringify(demoExport, null, 2)}</code>
