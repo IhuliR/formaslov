@@ -1,10 +1,11 @@
 from contextlib import asynccontextmanager
 from typing import AsyncIterator
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.openapi.utils import get_openapi
+from fastapi.responses import JSONResponse
 
 from app.api.errors import (
     ApiValidationError,
@@ -51,6 +52,25 @@ app.add_exception_handler(
     RequestValidationError,
     request_validation_error_handler,
 )
+
+
+@app.middleware('http')
+async def enforce_archive_mode(request: Request, call_next):
+    if (
+        get_settings().archive_mode
+        and request.method not in {'GET', 'HEAD', 'OPTIONS'}
+    ):
+        return JSONResponse(
+            status_code=403,
+            content={
+                'detail': (
+                    'Formaslov работает в архивном режиме. '
+                    'Изменение данных отключено.'
+                ),
+                'code': 'archive_mode',
+            },
+        )
+    return await call_next(request)
 
 app.include_router(auth.router)
 app.include_router(documents.router)

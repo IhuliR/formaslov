@@ -9,6 +9,7 @@ from sqlalchemy.engine import URL
 class Settings(BaseSettings):
     app_name: str = 'Formaslov API'
     debug: bool = True
+    archive_mode: bool = False
     secret_key: str
     jwt_access_token_lifetime: int = 86400
     jwt_refresh_token_lifetime: int = 86400
