@@ -64,7 +64,7 @@ async def enforce_archive_mode(request: Request, call_next):
             status_code=403,
             content={
                 'detail': (
-                    'Formaslov работает в архивном режиме. '
+                    'Formaslov работает в демонстрационном режиме. '
                     'Изменение данных отключено.'
                 ),
                 'code': 'archive_mode',
