@@ -15,7 +15,7 @@ test('shows archive status and hides authentication controls', async () => {
   render(<App />);
 
   expect(
-    await screen.findByText('Formaslov — архивная версия проекта.')
+    await screen.findByText('Formaslov — демонстрационная версия проекта.')
   ).toBeInTheDocument();
   expect(
     screen.getByRole('link', { name: 'Исходный код на GitHub' })
@@ -43,7 +43,7 @@ test('redirects removed workspace routes to the archive landing page', async () 
   expect(document.querySelector('form')).not.toBeInTheDocument();
 });
 
-test('keeps the static demo read-only in archive mode', async () => {
+test('keeps the static demo read-only in demonstration mode', async () => {
   render(<App />);
 
   fireEvent.click(

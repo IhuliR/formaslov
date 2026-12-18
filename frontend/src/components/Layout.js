@@ -8,9 +8,9 @@ function Layout() {
     <div className="app-shell">
       <Header />
       {ARCHIVE_MODE ? (
-        <aside className="archive-banner" aria-label="Архивный статус">
-          <strong>Formaslov — архивная версия проекта.</strong>{' '}
-          Публичная регистрация и загрузка пользовательских данных отключены.
+        <aside className="archive-banner" aria-label="Демонстрационный статус">
+          <strong>Formaslov — демонстрационная версия проекта.</strong>{' '}
+          Регистрация и загрузка пользовательских данных отключены.
           Исходный код доступен на{' '}
           <a
             href="https://github.com/IhuliR/formaslov"

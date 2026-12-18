@@ -16,6 +16,10 @@ def archive_client(monkeypatch: pytest.MonkeyPatch):
 
 def assert_archive_response(response) -> None:
     assert response.status_code == 403
+    assert response.json()['detail'] == (
+        'Formaslov работает в демонстрационном режиме. '
+        'Изменение данных отключено.'
+    )
     assert response.json()['code'] == 'archive_mode'
 
 
